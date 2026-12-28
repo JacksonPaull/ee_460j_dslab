@@ -265,6 +265,8 @@ def run(config_path):
 
     winner = p.run(eval_genomes, 300)
     winner_net = neat.nn.FeedForwardNetwork.create(winner, config)
+    pickle.dump(winner, open('./best_genome.pkl', 'wb'))
+    pickle.dump(config, open('./best_config.pkl', 'wb'))
     pickle.dump(winner_net, open('./best_net.pkl', 'wb'))
 
    
